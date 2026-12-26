@@ -2,12 +2,15 @@
 import os
 from pathlib import Path
 
-NOTE = "Thanks for leaving two drops of coffee. I took one, so technically I didn't finish it either."
+NOTE = (
+    "Thank you for leaving two drops of coffee in the pot. "
+    "Your share of the birthday cake is on the knife."
+)
 
 
 def encode_note(note):
-    if not 0 < len(note) < 180 or not note.isprintable() or note != note.strip():
-        raise ValueError("Expected a single printable note under 180 characters")
+    if not 1 <= len(note) <= 180 or not note.isprintable() or note != note.strip():
+        raise ValueError("Expected a single printable note of at most 180 characters")
     return note.encode("utf-8")
 
 
